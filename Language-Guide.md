@@ -100,7 +100,7 @@ Tag values and children are modelled as lists. Order is significant and duplicat
 
 **Equality Test (Java)**
 
-```
+```Java
 Tag tag1 = new Tag("root").read("nums 7 3");
 Tag tag2 = new Tag("root").read("nums 3 7");
 System.out.println(tag1.equals(tag2));
@@ -112,7 +112,7 @@ Tag attributes are modelled as a sorted map. Order is not significant and duplic
 
 **Equality Test (C#)**
 
-```
+```C#
 Tag tag1 = new Tag("root").ReadString("lights kitchen=on bathroom=off");
 Tag tag2 = new Tag("root").ReadString("lights bathroom=off kitchen=on");
 Console.WrintLine(tag1.Equals(tag2));
