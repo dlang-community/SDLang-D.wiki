@@ -397,18 +397,18 @@ matrix {
 We evaluated the following languages and frameworks during the development process
 
 * Declarative Languages and Frameworks
-  * XML (and SGML by extension)
-  * YAML
-  * RDF
-  * PYX (link from Pat Niemeyer)
-  * JSON (link from Christophe Avare)
-  * OGML
+  * [XML](http://www.w3.org/XML/) (and SGML by extension)
+  * [YAML](http://www.yaml.org/)
+  * [RDF](http://www.w3.org/RDF/)
+  * [PYX](http://www.xml.com/pub/a/2000/03/15/feature/index.html) (link from Pat Niemeyer)
+  * [JSON](http://www.json.org/)
+  * [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/)
 * General Purpose (referenced for grammar and selection of literal types)
-  * Java
-  * C# (and other C family languages)
-  * Python
-  * Ruby
-  * ECMAScript (Javascript)
-  * Groovy
+  * [Java](http://www.javasoft.com/)
+  * [C#](http://www.ecma-international.org/publications/standards/Ecma-334.htm) (and other C family languages)
+  * [Python](http://www.python.org/)
+  * [Ruby](http://www.ruby-lang.org/en/)
+  * [ECMAScript](http://www.ecma-international.org/publications/files/ECMA-ST/Ecma-262.pdf) (Javascript)
+  * [Groovy](http://www.groovy-lang.org/)
 
 
