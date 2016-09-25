@@ -1,6 +1,6 @@
 # Overview
 
-SDL (Simple Declarative Language) was designed to provide a terse and perspicuous format for describing common data structures and data types. Although XML is an excellent format for marking up documents, embedding in free form text, and creating graphs it can be a cumbersome language for expressing basic datastructures. SDL is particularly well suited for this purpose. Lists, maps, trees, tables, and matrixes can be easily expressed in SDL. Following is a list of examples demonstrating construction of various datastructures using typed data.
+SDLang (Simple Declarative Language) was designed to provide a terse and perspicuous format for describing common data structures and data types. Although XML is an excellent format for marking up documents, embedding in free form text, and creating graphs it can be a cumbersome language for expressing basic datastructures. SDLang is particularly well suited for this purpose. Lists, maps, trees, tables, and matrixes can be easily expressed in SDLang. Following is a list of examples demonstrating construction of various datastructures using typed data.
 
 **Example 1: Creating a List**
 
@@ -51,17 +51,20 @@ folder "myFiles" color="yellow" protection=on {
 }
 ```
 
-Because of its terse syntax and type inference capabilities, SDL is ideally suited to applications such as
+Because of its terse syntax and type inference capabilities, SDLang is ideally suited to applications such as
 * Configuration Files
 * Build Files
 * Property Files
 * Simple Object Serialization
 * Log files (formatting and parsing)
 
-SDL was designed to be language agnostic. Currently APIs exist for Java and .NET (written in C#.) C++, Python and Ruby ports are planned.
+SDLang was designed to be language agnostic. Currently APIs exist for Java, D, Ruby and .NET (written in C#.)
+
 # Tags
 
-A tag can contain a namespace, a name, a value list, attributes (with namespaces), and children. All components are optional. If the name portion is ommited the tag name defaults to "content". Namespaces default to the empty space (""). Names and namespaces are identifiers.
+A tag can contain a namespace, a name, a value list, attributes (with namespaces), and children. All components are optional. If the name portion is ommited the tag name defaults to "content" (except in the D implementation, SDLang-D, where it defaults to empty string). Namespaces default to empty string (""). Names and namespaces are identifiers.
+
+For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
 
 Tags are written using the form:
 
@@ -84,9 +87,9 @@ Values are space separated literals and attributes are space separated key value
 namespace:key=value
 ```
 
-The namespace portion is optional. The namespace and key are SDL identifiers and the value is an SDL literal.
+The namespace portion is optional. The namespace and key are SDLang identifiers and the value is an SDLang literal.
 
-Children are SDL tags and may be nested to an arbitrary depth. They are indented by convention but tabs are not significant in the language.
+Children are SDLang tags and may be nested to an arbitrary depth. They are indented by convention but tabs are not significant in the language.
 
 As of SDL 1.1 tags can be listed separated by semicolons on the same line:
 
@@ -94,35 +97,9 @@ As of SDL 1.1 tags can be listed separated by semicolons on the same line:
     tag1; tag2 "a value"; tag3 name="foo"
 ```
 
-# The Tag Data Structure
-
-Tag values and children are modelled as lists. Order is significant and duplicates are allowed.
-
-**Equality Test (Java)**
-
-```Java
-Tag tag1 = new Tag("root").read("nums 7 3");
-Tag tag2 = new Tag("root").read("nums 3 7");
-System.out.println(tag1.equals(tag2));
- 
-// Will print "false".  Value order is significant.
-```
-
-Tag attributes are modelled as a sorted map. Order is not significant and duplicates are not allowed.
-
-**Equality Test (C#)**
-
-```C#
-Tag tag1 = new Tag("root").ReadString("lights kitchen=on bathroom=off");
-Tag tag2 = new Tag("root").ReadString("lights bathroom=off kitchen=on");
-Console.WrintLine(tag1.Equals(tag2));
- 
-// Will print "true".  Attribute order is not significant.
-```
-
 # Anonymous Tags
 
-Tags with no name are known as anonymous tags. They are automatically assigned the name "content".
+Tags with no name are known as anonymous tags. In SDLang-D, They are automatically assigned empty string ("") as their name. In other implementations, they are automatically assigned the name "content".
 
 **Example: An Anonymous Tag**
 
@@ -133,7 +110,7 @@ greetings {
 
 # If we have a handle on the "greetings" tag we can access the
 # anonymous child tag by calling
-#    Tag child1 = greetingTag.getChild("content");
+#    Tag child1 = greetingTag.getTag("");
 ```
 
 **Note**: Anonymous tags must have at least one value
@@ -150,7 +127,7 @@ size 5
 
 # Identifiers
 
-An SDL identifier starts with a unicode letter or underscore (_) followed by zero or more unicode letters, numbers, underscores (_), dashes (-), periods (.) and dollar signs ($). Examples of valid identifiers are:
+An SDLang identifier starts with a unicode letter or underscore (_) followed by zero or more unicode letters, numbers, underscores (_), dashes (-), periods (.) and dollar signs ($). Examples of valid identifiers are:
 
 * myName
 * myName123
@@ -162,7 +139,7 @@ An SDL identifier starts with a unicode letter or underscore (_) followed by zer
 
 # Literals
 
-SDL supports 13 literal types. They are (parenthesis indicate optional components):
+SDLang supports 13 literal types. They are (parenthesis indicate optional components):
 
 1. unicode string - examples: "hello" or `aloha`
 2. unicode character - example: '/'
@@ -210,7 +187,7 @@ continued "this is a long line \
     of text"
 ```
 
-The second type of string literal is the backquote (`) literal. It functions much like Python's triple quote (""") or C#'s at quote (@""). All characters including whitespace between backquotes are preserved. It is not necessary (or possible) to escape any type of character in a backquote literal.
+The second type of string literal is the backquote (`) literal. It functions much like D's backquote strings, Python's triple quote (""") or C#'s at quote (@""). All characters including whitespace between backquotes are preserved. It is not necessary (or possible) to escape any type of character in a backquote literal.
 
 **Examples: Backquote String Literals**
 
@@ -225,7 +202,7 @@ xml `
 regex `\w+\.suite\(\)`
 ```
 
-**Note**: SDL interprets new lines in backquote String literals as a single new line character (\n) regarless of the platform.
+**Note**: SDLang interprets new lines in backquote String literals as a single new line character (\n) regarless of the platform.
 # Binary Literals
 
 Binary literals use base64 characters enclosed in square brackets ([]). The binary literal type can also span lines. White space is ignored.
@@ -248,7 +225,7 @@ upload from="ikayzo.org" data=[
 
 # Date and Date/Time Literals
 
-SDL supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
+SDLang supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
 
 **Examples: Date and Date/Time Literals**
 
@@ -266,7 +243,7 @@ in_japan 2005/12/05 14:12:23.345-JST
 **Note**: Timezones must be specified using a valid timezone ID (ex. America/Los_Angeles), three letter abbreviation (ex. HST), or GMT(+/-)hh(:mm) formatted custom timezone (ex. GMT+02 or GMT+02:30)
 # Time Span Literals
 
-SDL Time Span literals represent a length of time (which may be negative.) TimeSpan literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
+SDLang Time Span literals represent a length of time (which may be negative.) TimeSpan literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
 **Examples: Time Span Literals**
 
@@ -282,9 +259,9 @@ about_two_days_ago -2d:00:04:00
 
 # Comments
 
-SDL supports four comment types.
+SDLang supports four comment types.
 
-The first three are line comment types. Line comments can start with a #, //, or --. Everything between the beginning of the single line comment and the new line is ignored. The â€“ style separator comment is often used to visually separate sections like so:
+The first three are line comment types. Line comments can start with a #, //, or --. Everything between the beginning of the single line comment and the new line is ignored. The -- style separator comment is often used to visually separate sections like so:
 
 ```
 ints 1 2 3
@@ -299,7 +276,7 @@ lists {
 }
 ```
 
-The fourth type of comment is the /* */ style multiline comment used in Java and C family languages. Everything between the /* and */ is ignored. /* */ comments may span lines and occur in the middle of lines.
+The fourth type of comment is the /\* \*/ style multiline comment used in Java and C family languages. Everything between the /\* and \*/ is ignored. /\* \*/ comments may span lines and occur in the middle of lines.
 
 **Examples: Multiline Comments**
 
@@ -314,9 +291,9 @@ tag3 "fo"
 tag4 "fum"
 ```
 
-# SDL Files
+# SDLang Files
 
-SDL files (any file ending with the extension .sdl) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
+SDLang files (any file ending with the extension .sdl) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
 
 **Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
 # Example SDL File
@@ -394,7 +371,7 @@ matrix {
 ```
 # References
 
-We evaluated the following languages and frameworks during the development process
+The original creators of SDLang evaluated the following languages and frameworks during the development process
 
 * Declarative Languages and Frameworks
   * [XML](http://www.w3.org/XML/) (and SGML by extension)
@@ -410,5 +387,3 @@ We evaluated the following languages and frameworks during the development proce
   * [Ruby](http://www.ruby-lang.org/en/)
   * [ECMAScript](http://www.ecma-international.org/publications/files/ECMA-ST/Ecma-262.pdf) (Javascript)
   * [Groovy](http://www.groovy-lang.org/)
-
-
