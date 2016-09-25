@@ -99,7 +99,7 @@ As of SDL 1.1 tags can be listed separated by semicolons on the same line:
 
 # Anonymous Tags
 
-Tags with no name are known as anonymous tags. In SDLang-D, They are automatically assigned empty string ("") as their name. In other implementations, they are automatically assigned the name "content".
+Tags with no name are known as anonymous tags. In SDLang-D, they are automatically assigned empty string ("") as their name. In other implementations, they are automatically assigned the name "content".
 
 **Example: An Anonymous Tag**
 
@@ -127,7 +127,7 @@ size 5
 
 # Identifiers
 
-An SDLang identifier starts with a unicode letter or underscore (_) followed by zero or more unicode letters, numbers, underscores (_), dashes (-), periods (.) and dollar signs ($). Examples of valid identifiers are:
+An SDLang identifier starts with a unicode letter or underscore (\_) followed by zero or more unicode letters, numbers, underscores (\_), dashes (-), periods (.) and dollar signs ($). Examples of valid identifiers are:
 
 * myName
 * myName123
