@@ -58,7 +58,7 @@ Because of its terse syntax and type inference capabilities, SDLang is ideally s
 * Simple Object Serialization
 * Log files (formatting and parsing)
 
-SDLang was designed to be language agnostic. Currently APIs exist for Java, D, Ruby and .NET (written in C#.)
+SDLang was designed to be language agnostic. Currently APIs exist for [Java](https://github.com/ikayzo/SDL), [D](https://github.com/Abscissa/SDLang-D), [Ruby](http://sdl4r.rubyforge.org/) ([source](https://github.com/ikayzo/SDL.rb)) and [.NET](https://github.com/ikayzo/SDL.NET) (written in C#.)
 
 # Tags
 
