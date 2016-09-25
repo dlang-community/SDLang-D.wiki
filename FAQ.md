@@ -42,7 +42,7 @@ on and off can be used as boolean literals.
 
 # Q: How mature is SDL? Is it safe to use on my project?
 
-SDL 1.0 was released in 2005. It is in use on a number of large projects and is actively maintained by multiple contributors. A [D](http://dlang.org) implementation, [SDLang-D](https://github.com/Abscissa/SDLang-D), was first released in 2013 and is actively maintined.
+SDL 1.0 was released in 2005. It is in use on a number of large projects and is actively maintained by multiple contributors. A implementation for [D](http://dlang.org), [SDLang-D](https://github.com/Abscissa/SDLang-D), was first released in 2013 and is actively maintined.
 
 # Q: Can I use SDLang with older versions of Java (pre Java 5)?
 
@@ -77,13 +77,13 @@ Besides, the lack of a closing name works fine for most programming langauges ;)
 
 # Q: Does the order of values, attributes, or children in a Tag matter?
 
-The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the model. The order of attributes is not significant (although the [D implementation](https://github.com/Abscissa/SDLang-D) does preserve attribute order). Only one instance of an attribute key is allowed in a given tag. See the [Language Guide for details](Language-Guide) Language Guide for details.
+The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the model. The order of attributes is not significant (although the [D implementation](https://github.com/Abscissa/SDLang-D) does preserve attribute order). Only one instance of an attribute key is allowed in a given tag. See the [Language Guide](https://github.com/Abscissa/SDLang-D/wiki/Language-Guide) for details.
 
-# Q: Why don't you add <insert suggested literal type>?
+# Q: Why don't you add \<insert suggested literal type\>?
 
 We are trying to keep SDLang true to its name ("Simple Declarative Language") by including only very commonly needed literal types. There has been some consideration about adding a reference and scalar range type to SDLang 2.0, but that may or may not happen. And that is about it.
 
-# Q: Have you heard of <insert related language>? Why wasn't it good enough?
+# Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
 
 If it is listed in the references section of the [Language Guide](https://github.com/Abscissa/SDLang-D/wiki/Language-Guide), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
 
