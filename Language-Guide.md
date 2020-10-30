@@ -141,7 +141,7 @@ An SDLang identifier starts with a unicode letter or underscore (\_) followed by
 
 SDLang supports 13 literal types. They are (parenthesis indicate optional components):
 
-1. unicode string - examples: "hello" or `aloha`
+1. unicode string - examples: "hello" or &#x60;aloha&#x60;
 2. unicode character - example: '/'
     * **Note**: \uXXXX style unicode escapes are not supported (or needed because sdl files are UTF8)
 3. integer (32 bits signed) - example: 123
